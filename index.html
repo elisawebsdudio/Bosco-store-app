@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bosco Store Order Manager</title>
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#087f5b">
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo">B</div>
+    <div>
+      <h2>Bosco Store</h2>
+      <p>Order Management System</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="welcome">
+      <h1>Create New Order</h1>
+      <p>Enter customer details and products below.</p>
+    </section>
+
+    <section class="card">
+      <h3>Customer Information</h3>
+
+      <label for="customerName">Customer Name</label>
+      <input id="customerName" type="text"
+        placeholder="Enter customer name">
+
+      <label for="customerPhone">Phone Number</label>
+      <input id="customerPhone" type="tel"
+        placeholder="Enter phone number">
+    </section>
+
+    <section class="card">
+      <div class="section-heading">
+        <h3>Order Items</h3>
+        <button id="addItemBtn" type="button">+ Add Item</button>
+      </div>
+
+      <div id="itemsContainer"></div>
+    </section>
+
+    <section class="total-card">
+      <p>Grand Total</p>
+      <h1 id="grandTotal">0 RWF</h1>
+    </section>
+
+    <section class="card">
+      <h3>Order Approval</h3>
+      <button id="approveBtn" class="approve-btn"
+        type="button">
+        Approve & Prepare SMS
+      </button>
+      <p class="small-text">
+        Review the order before approving it.
+      </p>
+    </section>
+
+    <section id="receiptSection" class="card hidden">
+      <h3>Order Receipt</h3>
+      <div id="receiptContent"></div>
+      <button id="sendSmsBtn" class="sms-btn"
+        type="button">
+        Open SMS App
+      </button>
+    </section>
+
+  </main>
+
+
+<section class="card history-section">
+  <h3>Order History</h3>
+  <p class="small-text">
+    View previously approved customer orders.
+  </p>
+
+  <div id="orderHistory">
+    <p>No orders saved yet.</p>
+  </div>
+</section>
+
+<footer>
+  Bosco Store © 2026
+</footer>
+
+
+  <script src="script.js"></script>
+  <script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+  </script>
+</body>
+</html>
